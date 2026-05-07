@@ -1,0 +1,33 @@
+# Archivos de sistema
+.DS_Store
+thumbs.db
+
+# Archivos de paquetes y respaldos
+*.zip
+*.rar
+*.7z
+*.tar.gz
+*.tar
+*.tgz
+
+# Documentos grandes o generados
+*.pdf
+*.odt
+*.ppt
+*.pptx
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Configuración local
+.env
+
+# Docker
+docker-compose.override.yml
+
+# Archivos de editor
+.vscode/
+.idea/
