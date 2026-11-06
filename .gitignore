@@ -22,8 +22,12 @@ __pycache__/
 *.pyo
 *.pyd
 
-# Configuración local
+# Configuración local y secretos
 .env
+.env.*
+!.env.example
+cloudflared-config.yml
+*.pem
 
 # Docker
 docker-compose.override.yml

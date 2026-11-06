@@ -1,8 +1,0 @@
-ingress:
-  - hostname: nginx.bytepatagonia.com.ar
-    service: http://host-gateway:9000
-  - hostname: apache.bytepatagonia.com.ar
-    service: http://host-gateway:9001
-  - hostname: flet.bytepatagonia.com.ar
-    service: http://host-gateway:9003
-  - service: http_status:404

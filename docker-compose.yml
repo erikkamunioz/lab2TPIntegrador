@@ -3,28 +3,36 @@ services:
     build:
       context: ./cipo-pack-ngix
     container_name: cont-nginx
+    restart: unless-stopped
     ports:
-      - "9000:80"
+      - "127.0.0.1:9000:80"
 
   web-apache:
     build:
       context: ./cipo-pack-apache
     container_name: cont-apache
+    restart: unless-stopped
     ports:
-      - "9001:80"
+      - "127.0.0.1:9001:80"
 
   web-flet:
     build:
       context: ./gestion_vehiculos
     container_name: cont-flet
+    restart: unless-stopped
     ports:
-      - "9003:8088"
+      - "127.0.0.1:9003:8088"
 
-  cloudflare-tunnel:
+  cloudflared:
     image: cloudflare/cloudflared:latest
-    restart: always
-    command: tunnel --no-autoupdate --config /etc/cloudflared/config.yml run --token eyJhIjoiNzAwZmZjZWRjNjA0MmNlNTQxMDIzNmZjZTdjYzU3ZGUiLCJzIjoiSHNpaThnTGJpcTdJdUtjQXd5UDZuZjd3N2U4Q0pxUlpNK09BVWxpRkM1UT0iLCJ0IjoiYTg4ZDM1YWItYWNhMS00ODYyLWEwMTEtNWQxZTk1NTQ3ZDFmIn0=
-    volumes:
-      - ./cloudflared-config.yml:/etc/cloudflared/config.yml
-    extra_hosts:
-      - "host-gateway:host-gateway"
+    container_name: cloudflared-tp
+    restart: unless-stopped
+    profiles:
+      - tunnel
+    command: tunnel --no-autoupdate run
+    environment:
+      TUNNEL_TOKEN: ${CLOUDFLARE_TUNNEL_TOKEN}
+    depends_on:
+      - web-nginx
+      - web-apache
+      - web-flet
