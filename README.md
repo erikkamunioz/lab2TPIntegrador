@@ -7,7 +7,6 @@ Proyecto integrador del laboratorio 2 de DevOps.
 - `docker-compose.yml` - orquesta los servicios del proyecto.
 - `cipo-pack-apache/` - paquete web servido por Apache.
 - `cipo-pack-ngix/` - paquete web servido por Nginx.
-- `gestion_vehiculos/` - aplicación Python (Flet) para gestión de vehículos.
 - `.env.example` - ejemplo de variables de entorno (token del túnel).
 
 ## Requisitos
@@ -29,7 +28,6 @@ Servicios publicados solo en localhost:
 
 - Nginx: http://127.0.0.1:9000
 - Apache: http://127.0.0.1:9001
-- Flet: http://127.0.0.1:9003
 
 Para detener los contenedores:
 
@@ -59,7 +57,6 @@ Hostnames públicos sugeridos:
 |---|---|
 | `nginx.<dominio>` | `http://web-nginx:80` |
 | `apache.<dominio>` | `http://web-apache:80` |
-| `flet.<dominio>` | `http://web-flet:8088` |
 
 ## Seguridad
 

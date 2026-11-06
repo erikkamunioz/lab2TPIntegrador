@@ -16,12 +16,6 @@ thumbs.db
 *.ppt
 *.pptx
 
-# Python
-__pycache__/
-*.pyc
-*.pyo
-*.pyd
-
 # Configuración local y secretos
 .env
 .env.*
@@ -35,3 +29,6 @@ docker-compose.override.yml
 # Archivos de editor
 .vscode/
 .idea/
+
+# Bloqueos de LibreOffice
+.~lock.*#

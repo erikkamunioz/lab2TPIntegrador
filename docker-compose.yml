@@ -15,14 +15,6 @@ services:
     ports:
       - "127.0.0.1:9001:80"
 
-  web-flet:
-    build:
-      context: ./gestion_vehiculos
-    container_name: cont-flet
-    restart: unless-stopped
-    ports:
-      - "127.0.0.1:9003:8088"
-
   cloudflared:
     image: cloudflare/cloudflared:latest
     container_name: cloudflared-tp
@@ -35,4 +27,3 @@ services:
     depends_on:
       - web-nginx
       - web-apache
-      - web-flet
